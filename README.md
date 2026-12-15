@@ -11,6 +11,7 @@ docs/           api_docs.md, dsa_results.md/.json, test_evidence.txt
 screenshots/    Test evidence (GET, 401, POST, PUT, DELETE, ...)
 tests/          27 automated tests (unittest)
 report/         PDF report
+AI_USAGE_LOG.md   this contain how AI was used 
 TEAM_PARTICIPATION sheet For the tasks assigned and completed by each team member
 ```
 
