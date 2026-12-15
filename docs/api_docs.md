@@ -30,10 +30,10 @@ export AUTH='admin:momo-secret'      # override with MOMO_API_USER / MOMO_API_PA
 | GET | `/transactions/{id}` | One transaction | 200 |
 | POST | `/transactions` | Create | 201 |
 | PUT | `/transactions/{id}` | Replace (full body) | 200 |
-| PATCH | `/transactions/{id}` | Partial update *(bonus)* | 200 |
+| PATCH | `/transactions/{id}` | Partial update | 200 |
 | DELETE | `/transactions/{id}` | Delete | 200 |
-| GET | `/stats` | Totals per type *(bonus)* | 200 |
-| GET | `/health` | Liveness, no auth *(bonus)* | 200 |
+| GET | `/stats` | Totals per type | 200 |
+| GET | `/health` | Liveness, no auth | 200 |
 
 ---
 
@@ -106,7 +106,7 @@ curl -u $AUTH -X PUT "$B/transactions/1692" -H 'Content-Type: application/json' 
 **Response – 200 OK** – the updated transaction.
 **Errors:** `400` · `401` · `404` · `413` · `415` · `422`
 
-### PATCH /transactions/{id} *(bonus)*
+### PATCH /transactions/{id} 
 ```bash
 curl -u $AUTH -X PATCH "$B/transactions/1692" -H 'Content-Type: application/json' -d '{"fee": 0}'
 ```
@@ -124,7 +124,7 @@ curl -u $AUTH -X DELETE "$B/transactions/1692"
 ```
 **Errors:** `400` · `401` · `404`
 
-## 6. GET /stats *(bonus)*
+## 6. GET /stats 
 ```bash
 curl -u $AUTH "$B/stats"
 ```
@@ -144,7 +144,7 @@ curl -u $AUTH "$B/stats"
 }
 ```
 
-## 7. GET /health *(bonus, no auth)*
+## 7. GET /health *(no auth)*
 ```bash
 curl "$B/health"     # {"status": "ok", "records": 1691}
 ```
